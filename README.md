@@ -1,32 +1,32 @@
-# Parcel Index
+# Independent shopping guides and spreadsheets
 
-[Browse the directory](https://jsss58959-eng.github.io/)
+[Visit the active site](https://jsss58959-eng.github.io/) · [Sitemap](https://jsss58959-eng.github.io/sitemap.xml) · [Builds and downloads](https://github.com/jsss58959-eng/jsss58959-eng.github.io/actions/workflows/standalone.yml)
 
-Independent field guides and interactive worksheets for 33 shopping platforms. Each platform has two separate directories. One contains an order checklist and three guides. The other contains an editable calculator, sample CSV and three worked examples. Each directory has its own static home, article URLs and XML sitemap.
+This repository contains the source for 33 field guides and 33 spreadsheet sites. Each runs independently. A guide offers a checklist and three articles. A spreadsheet site offers an interactive calculator, CSV export and three worked examples. Each has its own static pages, navigation, images and sitemap.
 
-Try the [KakoBuy guide](https://jsss58959-eng.github.io/kakobuy/) or the [KakoBuy spreadsheet](https://jsss58959-eng.github.io/kakobuy-spreadsheet/).
+## Publishing
 
-## Build
+The `Publish independent Pages site` workflow builds and validates all 66 templates. The `standalone-sites-66` artifact contains all standalone folders with proposed hostnames. A folder name does not establish ownership or imply the website is live. Only the site selected in `.github/workflows/standalone.yml` is published on this repository’s GitHub Pages domain. The active configuration uses the root domain and four canonical URLs. The earlier directory workflow is inactive.
 
-Use Python 3.10 or later. No third-party Python packages are required.
+The build derives the public hostname from the repository owner and replaces the template hostname in the selected site's canonical URLs, metadata, structured data, robots.txt and sitemap. Only the configured owner receives its own public webmaster verification tags.
+
+## Rebuild locally
+
+Use Python 3.11 or later in a fresh checkout. No external Python packages are needed.
 
 ```sh
 python3 build.py
 python3 test.py
-python3 -m http.server 8000 --directory dist
+python3 standalone.py
+python3 qa66.py release/sites
+GITHUB_REPOSITORY=jsss58959-eng/jsss58959-eng.github.io python3 publish_one.py kakobuy-guide
+python3 -m http.server 8000 --directory public
 ```
 
-Open http://localhost:8000/. The GitHub Pages workflow tests the site and publishes only the contents of dist. It runs after changes to the main branch. The site uses root-relative paths. For a new host, update SITE_URL, replace the webmaster verification tags, and publish at the origin root.
+Open http://localhost:8000/ to preview the selected site. The `dist` folder is an intermediate build. The public deployment uses only `public/`. The `release/sites/` folders can be tested separately.
 
-## Project files
+## Content and scope
 
-- content.json holds the platform notes, sources, checklists, example values and articles.
-- build.py generates HTML, search metadata, XML and sample CSV files.
-- app.js adds local checklists, live calculations, saving and CSV export. The public text and navigation work without a client-side router.
-- style.css provides the desktop and mobile layouts.
-- assets.json contains the image and font resources encoded for transport. Their original bytes are restored at build time. The bundled font licenses are in /assets/fonts.txt.
-- test.py audits links, navigation, metadata, articles, and sitemaps before deployment.
+Edit platform facts, articles and sample calculations in `content.json`. The files `style.css` and `app.js` supply the shared layout and interactions. `assets.json` contains encoded image and font files. Bundled font licenses are available at `assets/fonts.txt` on every site.
 
-## Scope
-
-The worksheets use illustrative values. Platform terms and service availability may change. The guides are independent and do not represent the platforms. No purchase, checkout or account is required. Edits are local to the visitor’s browser. External category links are separate from the tools.
+The guides are independent of the featured platforms. Numeric examples are illustrative. Edits remain in the visitor’s browser. The tools require no account or purchase. Shopping and category links open an external catalogue.
